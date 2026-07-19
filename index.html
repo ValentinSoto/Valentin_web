@@ -1,1 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiCurso — Plan de estudio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ SIDEBAR ═══════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">MiCurso</div>
+      <div class="brand-sub">Plataforma de aprendizaje</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-link" data-view="inicio" data-label="Inicio">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+      Inicio
+    </button>
+    <button class="nav-link active" data-view="unidades" data-label="Plan de estudio">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Unidades
+    </button>
+    <button class="nav-link" data-view="recursos" data-label="Recursos">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Recursos
+    </button>
+    <button class="nav-link" data-view="actividades" data-label="Actividades">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M9 11l3 3 5-5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Actividades
+    </button>
+    <button class="nav-link" data-view="foro" data-label="Foro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Foro
+    </button>
+    <button class="nav-link" data-view="calificaciones" data-label="Calificaciones">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Calificaciones
+    </button>
+    <button class="nav-link" data-view="calendario" data-label="Calendario">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Calendario
+    </button>
+    <button class="nav-link" data-view="mensajes" data-label="Mensajes">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Mensajes
+    </button>
+    <button class="nav-link" data-view="perfil" data-label="Perfil">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+      Perfil
+    </button>
+  </nav>
+
+  <!-- Progreso sidebar -->
+  <div class="sidebar-progress-card">
+    <div class="sidebar-trophy">🏆</div>
+    <div class="sidebar-progress-title">¡Sigue así!</div>
+    <div class="sidebar-progress-sub">Lleva <span id="sb-completed">4</span> de 16 semanas completadas</div>
+    <button class="sidebar-progress-btn" onclick="document.querySelector('.nav-link[data-view=unidades]').click()">Ver mi progreso</button>
+  </div>
+
+  <button class="sidebar-logout" id="logout-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    Cerrar sesión
+  </button>
+</aside>
+
+<!-- ═══════════════════════════════════ MAIN ═══════════════════════════════════ -->
+<div class="layout-main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <nav class="topbar-breadcrumb">
+      <button class="crumb-btn" id="breadcrumb-home">Unidades</button>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-current" id="breadcrumb-current">Plan de estudio</span>
+    </nav>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Buscar en el curso…">
+      </div>
+      <button class="topbar-notif">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+      <div class="topbar-user">
+        <div class="user-avatar">AG</div>
+        <div class="user-info">
+          <span class="user-name">Ana García</span>
+          <span class="user-role">Estudiante</span>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT AREA -->
+  <div class="content-area">
+
+    <!-- VISTA: UNIDADES -->
+    <section class="view active" id="view-unidades">
+      <div class="content-left">
+
+        <!-- Page header -->
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Plan de estudio 🚀</h1>
+            <p class="page-sub">4 unidades · 16 semanas en total</p>
+          </div>
+          <div class="progress-block">
+            <div class="progress-block-top">
+              <span class="progress-label">Progreso general</span>
+              <span class="progress-pct" id="progress-percent">25%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:25%"></div></div>
+            <div class="progress-detail" id="progress-detail">4 de 16 semanas completadas</div>
+            <div class="progress-illustration">
+              <svg width="70" height="60" viewBox="0 0 70 60" fill="none">
+                <ellipse cx="35" cy="55" rx="30" ry="5" fill="#e8eaf6" opacity=".5"/>
+                <circle cx="35" cy="28" r="18" fill="#ffcc80"/>
+                <circle cx="35" cy="28" r="14" fill="#ffb74d"/>
+                <path d="M28 28c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="#e65100" stroke-width="2" fill="none"/>
+                <circle cx="35" cy="28" r="4" fill="#e65100"/>
+                <path d="M20 42 Q35 20 50 42" fill="#4caf50" opacity=".7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNIDADES -->
+        <div class="units-list">
+
+          <!-- UNIDAD 1 -->
+          <div class="unit-row">
+            <div class="unit-banner unit-1-banner">
+              <div class="unit-num">01</div>
+              <div class="unit-banner-text">
+                <div class="unit-banner-title">Unidad 1</div>
+                <div class="unit-banner-name">Fundamentos</div>
+                <div class="unit-banner-desc">Conoce los conceptos básicos y fundamentales para comenzar.</div>
+              </div>
+              <div class="unit-banner-img">💡</div>
+            </div>
+            <div class="unit-weeks-col">
+              <div class="weeks-grid" id="weeks-unit-1">
+                <button class="week-box completed" data-week="1"><span class="wlabel">Semana 1</span><span class="wicon u1">🔒</span></button>
+                <button class="week-box completed" data-week="2"><span class="wlabel">Semana 2</span><span class="wicon u1">🔒</span></button>
+                <button class="week-box completed" data-week="3"><span class="wlabel">Semana 3</span><span class="wicon u1">🔒</span></button>
+                <button class="week-box completed" data-week="4"><span class="wlabel">Semana 4</span><span class="wicon u1">🔒</span></button>
+              </div>
+              <button class="unit-chevron" data-unit="1" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="unit-detail" id="detail-1">
+                <p>Introducción a los conceptos básicos del curso: definiciones clave, marco teórico y herramientas iniciales.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- UNIDAD 2 -->
+          <div class="unit-row">
+            <div class="unit-banner unit-2-banner">
+              <div class="unit-num">02</div>
+              <div class="unit-banner-text">
+                <div class="unit-banner-title">Unidad 2</div>
+                <div class="unit-banner-name">Desarrollo</div>
+                <div class="unit-banner-desc">Profundiza en las herramientas y técnicas de desarrollo.</div>
+              </div>
+              <div class="unit-banner-img">💻</div>
+            </div>
+            <div class="unit-weeks-col">
+              <div class="weeks-grid" id="weeks-unit-2">
+                <button class="week-box" data-week="5"><span class="wlabel">Semana 5</span><span class="wicon u2">🔒</span></button>
+                <button class="week-box" data-week="6"><span class="wlabel">Semana 6</span><span class="wicon u2">🔒</span></button>
+                <button class="week-box" data-week="7"><span class="wlabel">Semana 7</span><span class="wicon u2">🔒</span></button>
+                <button class="week-box" data-week="8"><span class="wlabel">Semana 8</span><span class="wicon u2">🔒</span></button>
+              </div>
+              <button class="unit-chevron" data-unit="2" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="unit-detail" id="detail-2">
+                <p>Profundización práctica: aplicación de los fundamentos en casos reales, ejercicios guiados y primeras entregas evaluables.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- UNIDAD 3 -->
+          <div class="unit-row">
+            <div class="unit-banner unit-3-banner">
+              <div class="unit-num">03</div>
+              <div class="unit-banner-text">
+                <div class="unit-banner-title">Unidad 3</div>
+                <div class="unit-banner-name">Aplicación</div>
+                <div class="unit-banner-desc">Aplica lo aprendido en proyectos prácticos del mundo real.</div>
+              </div>
+              <div class="unit-banner-img">📋</div>
+            </div>
+            <div class="unit-weeks-col">
+              <div class="weeks-grid" id="weeks-unit-3">
+                <button class="week-box" data-week="9"><span class="wlabel">Semana 9</span><span class="wicon u3">🔒</span></button>
+                <button class="week-box" data-week="10"><span class="wlabel">Semana 10</span><span class="wicon u3">🔒</span></button>
+                <button class="week-box" data-week="11"><span class="wlabel">Semana 11</span><span class="wicon u3">🔒</span></button>
+                <button class="week-box" data-week="12"><span class="wlabel">Semana 12</span><span class="wicon u3">🔒</span></button>
+              </div>
+              <button class="unit-chevron" data-unit="3" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="unit-detail" id="detail-3">
+                <p>Desarrollo de un proyecto aplicado que integra lo aprendido, con retroalimentación continua y ajustes sobre la marcha.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- UNIDAD 4 -->
+          <div class="unit-row">
+            <div class="unit-banner unit-4-banner">
+              <div class="unit-num">04</div>
+              <div class="unit-banner-text">
+                <div class="unit-banner-title">Unidad 4</div>
+                <div class="unit-banner-name">Integración</div>
+                <div class="unit-banner-desc">Integra todos los conocimientos en un proyecto final.</div>
+              </div>
+              <div class="unit-banner-img">🧩</div>
+            </div>
+            <div class="unit-weeks-col">
+              <div class="weeks-grid" id="weeks-unit-4">
+                <button class="week-box" data-week="13"><span class="wlabel">Semana 13</span><span class="wicon u4">🔒</span></button>
+                <button class="week-box" data-week="14"><span class="wlabel">Semana 14</span><span class="wicon u4">🔒</span></button>
+                <button class="week-box" data-week="15"><span class="wlabel">Semana 15</span><span class="wicon u4">🔒</span></button>
+                <button class="week-box" data-week="16"><span class="wlabel">Semana 16</span><span class="wicon u4">🔒</span></button>
+              </div>
+              <button class="unit-chevron" data-unit="4" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="unit-detail" id="detail-4">
+                <p>Cierre del curso: integración de todas las unidades en una entrega final y evaluación general de lo aprendido.</p>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /units-list -->
+
+        <!-- CONSEJO DEL DÍA -->
+        <div class="consejo-card">
+          <div class="consejo-illo">🧑‍💻</div>
+          <div class="consejo-body">
+            <div class="consejo-title">Consejo del día</div>
+            <div class="consejo-text">Dedica tiempo cada día a avanzar. Pequeños pasos te llevan a grandes logros.</div>
+          </div>
+          <div class="consejo-quote">"</div>
+        </div>
+
+      </div><!-- /content-left -->
+
+      <!-- RIGHT PANEL -->
+      <aside class="right-panel">
+        <!-- Resumen del curso -->
+        <div class="rp-card">
+          <div class="rp-card-title">Resumen del curso</div>
+          <div class="rp-stat">
+            <div class="rp-stat-icon" style="background:#e8f5e9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22a559" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+            <div><div class="rp-stat-num">4</div><div class="rp-stat-lbl">Unidades</div></div>
+          </div>
+          <div class="rp-stat">
+            <div class="rp-stat-icon" style="background:#e3f2fd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f6fed" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <div><div class="rp-stat-num">16</div><div class="rp-stat-lbl">Semanas</div></div>
+          </div>
+          <div class="rp-stat">
+            <div class="rp-stat-icon" style="background:#fff3e0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f08a1f" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="rp-stat-num">~48h</div><div class="rp-stat-lbl">Duración estimada</div></div>
+          </div>
+          <div class="rp-stat">
+            <div class="rp-stat-icon" style="background:#f3e5f5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c4dd6" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a8 8 0 0 1 16 0v1"/></svg></div>
+            <div><div class="rp-stat-num" style="font-size:13px;font-weight:700">Certificado</div><div class="rp-stat-lbl">Al completar el curso</div></div>
+          </div>
+        </div>
+
+        <!-- Motivación -->
+        <div class="rp-motivacion">
+          <div class="motiv-title">¡Tú puedes lograrlo!</div>
+          <div class="motiv-sub">La constancia es la clave del éxito.</div>
+          <div class="motiv-illo">
+            <svg width="110" height="80" viewBox="0 0 110 80" fill="none">
+              <path d="M10 70 Q30 20 55 35 Q70 45 90 10" stroke="#c5cae9" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <polygon points="55,15 65,35 45,35" fill="#7c4dd6"/>
+              <circle cx="90" cy="10" r="6" fill="#e53935"/>
+              <path d="M87 10 L93 10 M90 7 L90 13" stroke="white" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <button class="motiv-btn">Continuar aprendiendo</button>
+        </div>
+      </aside>
+
+    </section>
+
+    <!-- VISTAS PLACEHOLDER -->
+    <section class="view placeholder-view" id="view-inicio">
+      <div class="ph-inner"><h1>Inicio</h1><p>Resumen general de tu actividad.</p><div class="ph-empty">📊 Sin novedades por ahora.</div></div>
+    </section>
+    <section class="view placeholder-view" id="view-recursos">
+      <div class="ph-inner"><h1>Recursos</h1><p>Materiales de lectura, presentaciones y archivos del curso.</p><div class="ph-empty">📚 No se han publicado recursos todavía.</div></div>
+    </section>
+    <section class="view placeholder-view" id="view-actividades">
+      <div class="ph-inner"><h1>Actividades</h1><p>Tareas y entregables pendientes.</p><div class="ph-empty">✅ No tienes actividades pendientes.</div></div>
+    </section>
+    <section class="view placeholder-view" id="view-foro">
+      <div class="ph-inner"><h1>Foro</h1><p>Espacio de discusión con tus compañeros.</p><div class="ph-empty">💬 Sin publicaciones en el foro.</div></div>
+    </section>
+    <section class="view placeholder-view" id="view-calificaciones">
+      <div class="ph-inner"><h1>Calificaciones</h1><p>Resumen de notas por unidad.</p><div class="ph-empty">📈 Sin calificaciones registradas.</div></div>
+    </section>
+    <section class="view placeholder-view" id="view-calendario">
+      <div class="ph-inner"><h1>Calendario</h1><p>Fechas importantes y entregas programadas.</p><div class="ph-empty">📅 Sin eventos próximos.</div></div>
+    </section>
+    <section class="view placeholder-view" id="view-mensajes">
+      <div class="ph-inner"><h1>Mensajes</h1><p>Conversaciones con docentes y compañeros.</p><div class="ph-empty">✉️ Sin mensajes nuevos.</div></div>
+    </section>
+    <section class="view placeholder-view" id="view-perfil">
+      <div class="ph-inner"><h1>Perfil</h1><p>Tu información personal y preferencias.</p><div class="ph-empty">👤 Próximamente.</div></div>
+    </section>
+
+  </div><!-- /content-area -->
+</div><!-- /layout-main -->
+
+<!-- ═══════════════════ MODAL SEMANA ═══════════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon" id="modal-icon"></div>
+    <h3 id="modal-title">Semana 1</h3>
+    <p id="modal-desc"></p>
+
+    <div class="modal-docs-section">
+      <div class="modal-docs-label">Documentos</div>
+      <div class="week-docs" id="modal-week-docs"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-add-doc" id="modal-add-doc">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Agregar documento
+      </button>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="modal-close">Cerrar</button>
+        <button class="btn-primary" id="modal-toggle-complete">Marcar como completada</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODAL AGREGAR DOCUMENTO ═══════════════════ -->
+<div class="modal-overlay" id="doc-modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon doc-icon-header">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    </div>
+    <h3 id="doc-modal-title">Agregar documento</h3>
+    <p>Pega el enlace del documento y dale un nombre para identificarlo.</p>
+    <form id="doc-form">
+      <div class="form-field">
+        <label for="doc-name">Nombre del documento</label>
+        <input type="text" id="doc-name" placeholder="Ej. Guía de lectura — Unidad 1" required>
+      </div>
+      <div class="form-field">
+        <label for="doc-type">Tipo de documento</label>
+        <select id="doc-type">
+          <option value="pdf">PDF</option>
+          <option value="word">Word (.doc / .docx)</option>
+          <option value="excel">Excel (.xls / .xlsx)</option>
+          <option value="ppt">PowerPoint (.ppt / .pptx)</option>
+          <option value="link">Enlace / otro</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="doc-url">Enlace del documento</label>
+        <input type="url" id="doc-url" placeholder="https://…" required>
+      </div>
+      <p class="form-error" id="doc-form-error">Por favor completa el nombre y un enlace válido (https://…)</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="doc-modal-close">Cancelar</button>
+        <button type="submit" class="btn-primary">Agregar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
 
